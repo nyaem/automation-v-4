@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi CTI Agent</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1 class="text-gradient">Multi CTI Agent</h1>
+            <p>Search your IoC score with one simple click ◯</p>
+        </header>
+
+       <section class="search-section">
+            <input type="text" id="hash-input" placeholder="Enter 'hash123' and press Enter" class="search-bar">
+            <input type="text" id="filename-input" placeholder="Enter filename (optional) and press Enter" class="search-bar">
+        </section>
+
+        <section class="feature-section">
+            <h2>Feature</h2>
+            <div class="feature-grid">
+                <div class="card active" data-tool="hash">
+                    <i class="fas fa-hashtag icon"></i>
+                    <h3>Hash Score Tool</h3>
+                    <p class="description">use a hash as your IoC</p>
+                    <a href="#">Click Here ♢</a>
+                </div>
+                <div class="card" data-tool="ip">
+                    <i class="fas fa-network-wired icon"></i>
+                    <h3>IP Score Tool</h3>
+                    <p class="description">use a IP as your IoC</p>
+                    <a href="#">Click Here ♢</a>
+                </div>
+                <div class="card" data-tool="domain">
+                    <i class="fas fa-globe icon"></i>
+                    <h3>Domain Score Tool</h3>
+                    <p class="description">use a Domain as your IoC</p>
+                    <a href="#">Click Here ♢</a>
+                </div>
+                <div class="card" data-tool="excel">
+                    <i class="fas fa-file-excel icon"></i>
+                    <h3>Multiple Domain Excel</h3>
+                    <p class="description">Check use excel that contain multiple domains to score</p>
+                    <a href="#">Click Here ♢</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-section">
+            <h2>Result</h2>
+            <div class="result-box">
+                <button id="copy-button" class="copy-btn">
+                    <i class="far fa-copy"></i> Copy
+                </button>
+                <pre id="result-content">* Results will be displayed here after searching...</pre>
+            </div>
+        </section>
+    </main>
+    
+    <div id="dialog-overlay">
+        <div id="dialog-box">
+            <p id="dialog-message"></p>
+            <button id="dialog-close-btn">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

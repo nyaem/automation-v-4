@@ -1,0 +1,77 @@
+/* file: static/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+:root {
+    --bg-color: #121212; --surface-color: #1e1e1e; --primary-color: #bb86fc;
+    --secondary-color: #03dac6; --text-color: #e0e0e0; --text-muted: #888;
+    --border-color: #2c2c2c;
+}
+body {
+    font-family: 'Roboto', sans-serif; background-color: var(--bg-color);
+    color: var(--text-color); margin: 0; padding: 2rem;
+    display: flex; justify-content: center;
+}
+.container { max-width: 900px; width: 100%; }
+header { text-align: center; margin-bottom: 3rem; }
+.text-gradient {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 3rem; margin-bottom: 0.5rem;
+}
+header p { font-size: 1.2rem; color: var(--text-muted); }
+.search-bar {
+    width: 100%; padding: 1rem; font-size: 1.1rem; background-color: var(--surface-color);
+    border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-color);
+    margin-bottom: 1rem; box-sizing: border-box;    
+}
+.feature-section h2, .result-section h2 {
+    font-size: 1.8rem; color: var(--primary-color); margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;
+}
+/* file: static/style.css (tambahkan di bagian paling bawah) */
+.search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0px; /* Memberi jarak antar input box */
+}
+.feature-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; margin-bottom: 1rem;
+}
+.card {
+    background-color: var(--surface-color); padding: 1.5rem; border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer;
+}
+.card:hover, .card.active {
+    transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+}
+.card .icon { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem; }
+.card h3 { margin: 0 0 0.5rem 0; }
+.card .description { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+.card a { color: var(--secondary-color); text-decoration: none; font-weight: bold; }
+.result-box {
+    background-color: #000; border: 1px solid var(--border-color); border-radius: 8px;
+    padding: 1rem; position: relative; font-family: 'Courier New', Courier, monospace;
+}
+.result-box pre { white-space: pre-wrap; word-wrap: break-word; margin: 0; color: #00ff00; }
+.copy-btn {
+    position: absolute; top: 10px; right: 10px; background-color: var(--surface-color);
+    border: 1px solid var(--border-color); color: var(--text-color);
+    padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;
+}
+.copy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#dialog-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); display: none; align-items: center;
+    justify-content: center; z-index: 1000;
+}
+#dialog-box {
+    background-color: var(--surface-color); padding: 2rem; border-radius: 8px;
+    text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+#dialog-message { margin: 0 0 1.5rem 0; }
+#dialog-close-btn {
+    background-color: var(--primary-color); color: var(--bg-color); border: none;
+    padding: 0.7rem 1.5rem; border-radius: 5px; font-weight: bold; cursor: pointer;
+}
